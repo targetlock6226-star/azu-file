@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Download File - 与AZU</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .card {
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 16px;
+      padding: 28px 24px;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 20px;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    p {
+      font-size: 14px;
+      color: #94a3b8;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      margin-bottom: 10px;
+    }
+
+    /* Tombol Aksi YouTube */
+    .btn-sub { background: #ef4444; color: #ffffff; }
+    .btn-sub:hover { background: #dc2626; }
+
+    .btn-like { background: #3b82f6; color: #ffffff; }
+    .btn-like:hover { background: #2563eb; }
+
+    .btn-comment { background: #8b5cf6; color: #ffffff; }
+    .btn-comment:hover { background: #7c3aed; }
+
+    .btn.done {
+      background: #10b981;
+      color: #ffffff;
+    }
+
+    .divider {
+      height: 1px;
+      background: rgba(148, 163, 184, 0.2);
+      margin: 16px 0;
+    }
+
+    /* Tombol Download */
+    .dl-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-download {
+      background: #334155;
+      color: #94a3b8;
+      pointer-events: none;
+      opacity: 0.65;
+      margin-bottom: 0;
+    }
+
+    .btn-download.unlocked {
+      background: #38bdf8;
+      color: #0f172a;
+      pointer-events: auto;
+      opacity: 1;
+    }
+
+    .btn-download.unlocked:hover {
+      background: #0ea5e9;
+    }
+
+    .status {
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-top: 14px;
+      min-height: 18px;
+    }
+
+    .footer {
+      margin-top: 18px;
+      font-size: 11px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <span class="badge">与AZU</span>
+    <h1 id="fileTitle">ALL File Proyek AZU</h1>
+    <p>Selesaikan <strong>3 langkah</strong> di bawah ini untuk membuka <strong>3 file unduhan</strong> Google Drive sekaligus.</p>
+
+    <!-- 3 Tombol Aksi YouTube -->
+    <a id="subBtn" class="btn btn-sub" href="#" target="_blank" rel="noopener">
+      <span id="subText">▶ Subscribe YouTube</span>
+    </a>
+
+    <a id="likeBtn" class="btn btn-like" href="#" target="_blank" rel="noopener">
+      <span id="likeText">👍 Like Video</span>
+    </a>
+
+    <a id="commentBtn" class="btn btn-comment" href="#" target="_blank" rel="noopener">
+      <span id="commentText">💬 Comment Video</span>
+    </a>
+
+    <div class="divider"></div>
+
+    <!-- Wadah 3 Tombol Download (Otomatis terisi dari CONFIG) -->
+    <div id="downloadList" class="dl-list"></div>
+
+    <div class="status" id="statusText">Progres: 0 / 3 selesai</div>
+
+    <div class="footer">Halaman bebas iklan • Dibuat oleh AZU</div>
+  </div>
+
+  <script>
+    // ==========================================
+    // PENGATURAN LINK (GANTI DI SINI NANTI)
+    // ==========================================
+    const CONFIG = {
+      judulFile: "ALL File Proyek AZU",
+      youtubeUrl: "https://youtube.com/@azu-1-26-21?si=CiMzLG8o7gsfxcy_",
+      videoUrl: "https://youtube.com/@azu-1-26-21?si=CiMzLG8o7gsfxcy_",
+      detikTunggu: 10,
+
+      // Daftar 3 file Google Drive (ganti nama & url sesuai file kamu)
+      daftarFile: [
+        {
+          nama: " Mp3 ",
+          url: "https://drive.google.com/"
+        },
+        {
+          nama: " M4A ",
+          url: "https://drive.google.com/"
+        },
+        {
+          nama: " Wav ",
+          url: "https://drive.google.com/"
+        }
+      ]
+    };
+    // ==========================================
+
+    const fileTitle = document.getElementById("fileTitle");
+    const subBtn = document.getElementById("subBtn");
+    const likeBtn = document.getElementById("likeBtn");
+    const commentBtn = document.getElementById("commentBtn");
+    const downloadList = document.getElementById("downloadList");
+    const statusText = document.getElementById("statusText");
+
+    fileTitle.textContent = CONFIG.judulFile;
+    subBtn.href = CONFIG.youtubeUrl;
+    likeBtn.href = CONFIG.videoUrl;
+    commentBtn.href = CONFIG.videoUrl;
+
+    // Buat 3 tombol download dalam kondisi terkunci
+    const tombolDownload = CONFIG.daftarFile.map((file) => {
+      const a = document.createElement("a");
+      a.className = "btn btn-download";
+      a.href = "#";
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = `🔒 ${file.nama} 🔒`;
+      downloadList.appendChild(a);
+      return { el: a, file };
+    });
+
+    const status = { sub: false, like: false, comment: false };
+    const sedangProses = { sub: false, like: false, comment: false };
+
+    function cekSemuaSelesai() {
+      const jumlahSelesai = Object.values(status).filter(Boolean).length;
+
+      if (jumlahSelesai === 3) {
+        // Buka ketiga tombol download sekaligus
+        tombolDownload.forEach(({ el, file }) => {
+          el.href = file.url;
+          el.classList.add("unlocked");
+          el.textContent = `⬇ ${file.nama} ⬇`;
+        });
+        statusText.textContent = "Progres: 3 / 3 selesai — Semua file terbuka!";
+      } else {
+        statusText.textContent = `Progres: ${jumlahSelesai} / 3 selesai`;
+      }
+    }
+
+    function pasangAksi(tombol, teksEl, kunci, teksSelesai) {
+      tombol.addEventListener("click", () => {
+        if (status[kunci] || sedangProses[kunci]) return;
+        sedangProses[kunci] = true;
+
+        let sisa = CONFIG.detikTunggu;
+        teksEl.textContent = `Memeriksa... (${sisa}d)`;
+
+        const timer = setInterval(() => {
+          sisa--;
+          if (sisa > 0) {
+            teksEl.textContent = `Memeriksa... (${sisa}d)`;
+          } else {
+            clearInterval(timer);
+            status[kunci] = true;
+            sedangProses[kunci] = false;
+            tombol.classList.add("done");
+            teksEl.textContent = teksSelesai;
+            cekSemuaSelesai();
+          }
+        }, 1000);
+      });
+    }
+
+    pasangAksi(subBtn, document.getElementById("subText"), "sub", "✔ Sudah Subscribe");
+    pasangAksi(likeBtn, document.getElementById("likeText"), "like", "✔ Sudah Like");
+    pasangAksi(commentBtn, document.getElementById("commentText"), "comment", "✔ Sudah Comment");
+  </script>
+
+</body>
+</html>
